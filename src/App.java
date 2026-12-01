@@ -10,7 +10,7 @@ public class App {
         System.out.println(pwd);
         pwd = savePwd.encrypter(pwd, masterPwd);
         System.out.println(pwd);
-        pwd = savePwd.decrypter(pwd, masterPwd);
-        System.out.println(pwd);
+        savePwd.createNewFile();
+        savePwd.savePwdTo("EMF", "BurgbacherK", pwd, "pwd1.txt");
     }
 }

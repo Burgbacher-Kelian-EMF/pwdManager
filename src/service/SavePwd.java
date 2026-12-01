@@ -1,5 +1,13 @@
 package service;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
 import java.util.Base64;
 import java.util.Base64.Decoder;
 
@@ -55,9 +63,58 @@ public class SavePwd {
     }
     
     // écrire dans le fichier (append)
-    public boolean savePwdTo(String path, String username, String pwd){
+    public boolean savePwdTo(String domain, String username, String pwd, String fileName){
         boolean success = false;
+        String line = domain + ";" + username + ";" + pwd;
         
+        try {
+            Path filePath
+            = Paths.get("src/datas/" + fileName);
+            
+            // Verify file content
+            String content = Files.readString(filePath);
+
+            if (content != ""){
+                line = System.getProperty("line.separator") + line;
+            }
+            
+            Files.writeString(filePath, line, StandardOpenOption.APPEND);
+            
+
+            System.out.println(content);
+        } catch (IOException e) {
+            System.out.println("An error occured on pwd export (check file name and path)");
+        }    
         return success;
+    }
+
+    // create a new .txt file pour pouvoir stocker des passwords de manières pratique
+        // Function To Make New File
+    public void createNewFile()
+    {
+        String strName;
+
+        try {
+
+            // Creating BufferedReadered object
+            BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+            System.out.print("Enter the file name : ");
+
+            // Reading File name
+            strName = br.readLine();
+
+            // Reading File Path
+            String strPath = "src/datas/";
+
+            // Creating File Object
+            File file1 = new File(strPath + "/" + strName + ".txt");
+
+            // Method createNewFile() method creates blank file.
+            file1.createNewFile();
+        }
+
+        catch (Exception ex1) {
+            System.out.print("Failed to create a file.");
+        }
     }
 }
